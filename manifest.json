@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Form Filler",
+  "version": "1.0",
+  "description": "Autofill forms using saved profiles",
+
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "selectors.js",
+        "smartDetect.js",
+        "automation.js",
+        "content.js"
+      ]
+    }
+  ]
+}
